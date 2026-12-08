@@ -1,32 +1,58 @@
+'use client';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // app/page.tsx — Página de Listagem de Produtos
 //
-// TAREFA:
-//   1. Buscar os produtos na API: GET /api/products
-//   2. Exibir um loading state enquanto aguarda a resposta
-//   3. Tratar erros caso a API falhe (exibir mensagem amigável)
-//   4. Renderizar a lista de produtos usando o componente <ProductCard />
-//
-// DICA: Use useState + useEffect para buscar os dados no cliente,
-//       ou explore o fetch direto em um Server Component.
-//
-// ESTILOS: use styles.* importado de ./page.module.css
+// Só monta a tela: lê o estado do useProducts e decide o que mostrar.
+// O fetch fica em services/, o estado em hooks/, o card em components/.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import ProductCard from '@/components/ProductCard/ProductCard';
+import { useProducts } from '@/hooks/useProducts';
 import styles from './page.module.css';
 
 export default function HomePage() {
-  // TODO: implemente a busca dos produtos e a renderização da lista
+  const { products, loading, error, retry } = useProducts();
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>Catálogo de Produtos</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Catálogo de Produtos</h1>
+        {!loading && !error && (
+          <p className={styles.count}>
+            {products.length} {products.length === 1 ? 'produto' : 'produtos'}
+          </p>
+        )}
+      </header>
 
-      {/* TODO: adicione loading state aqui */}
+      {loading && (
+        <p className={styles.loading} role="status">
+          Carregando produtos…
+        </p>
+      )}
 
-      {/* TODO: adicione tratamento de erro aqui */}
+      {error && (
+        <div className={styles.error} role="alert">
+          <p>{error}</p>
+          <button type="button" className={styles.retry} onClick={retry}>
+            Tentar novamente
+          </button>
+        </div>
+      )}
 
-      {/* TODO: renderize a lista de produtos aqui usando <ProductCard /> */}
+      {!loading && !error && products.length === 0 && (
+        <p className={styles.empty}>Nenhum produto cadastrado no momento.</p>
+      )}
+
+      {!loading && !error && products.length > 0 && (
+        <ul className={styles.grid}>
+          {products.map((product) => (
+            <li key={product.id}>
+              <ProductCard product={product} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

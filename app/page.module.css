@@ -1,24 +1,88 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    app/page.module.css — Estilos da página de Listagem de Produtos
-   TODO: Implemente os estilos da sua listagem aqui.
 ───────────────────────────────────────────────────────────────────────────── */
 
 .container {
-  /* TODO: layout do container principal */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .title {
-  /* TODO: estilo do título da página */
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e3a5f;
 }
 
+.count {
+  font-size: 0.9rem;
+  color: #7a8899;
+}
+
+/* ── Grid de cards ─────────────────────────────────────────────────────── */
 .grid {
-  /* TODO: grid ou layout dos cards de produto */
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
 }
 
-.loading {
-  /* TODO: estilo do loading state */
+/* ── Estados ───────────────────────────────────────────────────────────── */
+.loading,
+.empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #5b6b7d;
 }
 
 .error {
-  /* TODO: estilo da mensagem de erro */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #b42318;
+  background: #fdeaea;
+  border: 1px solid #f6c9c6;
+  border-radius: 12px;
+}
+
+.retry {
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1e3a5f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry:hover {
+  background: #2c5282;
+}
+
+.retry:focus-visible {
+  outline: 3px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .grid {
+    gap: 1rem;
+  }
 }
