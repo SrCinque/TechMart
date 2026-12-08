@@ -1,32 +1,143 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   components/ProductCard.module.css — Estilos do card de produto
-   TODO: Implemente os estilos do card aqui.
+   components/ProductCard — Estilos do card de produto
+   Cores seguem a paleta do header/footer (globals.css).
 ───────────────────────────────────────────────────────────────────────────── */
 
 .card {
-  /* TODO: container do card */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #c9d6e8;
+  box-shadow: 0 8px 20px rgba(30, 58, 95, 0.12);
+}
+
+.card:focus-visible {
+  outline: 3px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+/* ── Imagem ─────────────────────────────────────────────────────────────── */
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #eef1f6;
 }
 
 .image {
-  /* TODO: imagem do produto */
+  object-fit: cover;
+  transition: transform 0.3s ease;
 }
 
+.card:hover .image {
+  transform: scale(1.03);
+}
+
+/* ── Badge de estoque ──────────────────────────────────────────────────── */
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.available {
+  background: #e6f6ec;
+  color: #1e7a45;
+}
+
+.low {
+  background: #fff4e0;
+  color: #a35c00;
+}
+
+/* composto com .badge: .unavailable também é o modificador do card */
+.badge.unavailable {
+  background: #fdeaea;
+  color: #b42318;
+}
+
+/* ── Conteúdo ──────────────────────────────────────────────────────────── */
 .body {
-  /* TODO: área de conteúdo do card */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.25rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.category {
+  color: #4a6f96;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rating {
+  color: #5b6b7d;
+  font-weight: 600;
+}
+
+.rating > span {
+  color: #f5a524;
 }
 
 .name {
-  /* TODO: nome do produto */
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1e3a5f;
+  /* no máximo 2 linhas, para os cards ficarem alinhados */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .brand {
-  /* TODO: marca e categoria */
+  font-size: 0.85rem;
+  color: #7a8899;
 }
 
 .price {
-  /* TODO: preço em destaque */
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1e3a5f;
 }
 
-.badge {
-  /* TODO: badge de disponibilidade */
+/* ── Produto indisponível ──────────────────────────────────────────────── */
+.card.unavailable .image {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.card.unavailable .price {
+  color: #9aa5b1;
 }
