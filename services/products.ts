@@ -1,7 +1,7 @@
 // Camada de acesso à API. Faz a requisição HTTP e converte falhas em ApiError.
 // Não sabe nada de React: pode ser usada por hooks, Server Components ou testes.
 
-import type { ProductSummary } from '@/types/product';
+import type { Product, ProductSummary } from '@/types/product';
 
 export class ApiError extends Error {
   /** Status HTTP da resposta; 0 quando a requisição nem chegou ao servidor. */
@@ -37,4 +37,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export async function getProducts(signal?: AbortSignal): Promise<ProductSummary[]> {
   const data = await request<{ products: ProductSummary[] }>('/api/products', { signal });
   return data.products;
+}
+
+export async function getProductById(id: number, signal?: AbortSignal): Promise<Product> {
+  const data = await request<{ product: Product }>(`/api/products/${id}`, { signal });
+  return data.product;
 }

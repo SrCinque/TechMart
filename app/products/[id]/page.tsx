@@ -1,33 +1,49 @@
+'use client';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // app/products/[id]/page.tsx — Página de Detalhe do Produto
 //
-// TAREFA:
-//   1. Ler o parâmetro `id` da URL via props.params.id
-//   2. Buscar o produto na API: GET /api/products/:id
-//   3. Exibir um loading state enquanto aguarda a resposta
-//   4. Tratar o caso em que o produto não é encontrado (id inválido)
-//   5. Renderizar o detalhe usando o componente <ProductDetail />
-//   6. Adicionar um link para voltar à listagem
-//
-// DICA: params.id é uma string — converta para número se necessário.
-//
-// ESTILOS: use styles.* importado de ./page.module.css
+// Só monta a tela: lê o estado do useProduct e decide o que mostrar.
+// O fetch fica em services/, o estado em hooks/, o detalhe em components/.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import Link from 'next/link';
+
+import ProductDetail from '@/components/ProductDetail/ProductDetail';
+import { useProduct } from '@/hooks/useProduct';
 import styles from './page.module.css';
 
 export default function ProductPage({ params }: { params: { id: string } }) {
-  // TODO: use params.id para buscar o produto correto
+  const { product, loading, error, notFound, retry } = useProduct(Number(params.id));
 
   return (
     <div className={styles.container}>
-      <a href="/" className={styles.backLink}>← Voltar ao catálogo</a>
+      <Link href="/" className={styles.backLink}>
+        ← Voltar ao catálogo
+      </Link>
 
-      {/* TODO: adicione loading state aqui */}
+      {loading && (
+        <p className={styles.loading} role="status">
+          Carregando produto…
+        </p>
+      )}
 
-      {/* TODO: adicione tratamento de erro / produto não encontrado aqui */}
+      {!loading && notFound && (
+        <div className={styles.error} role="alert">
+          <p>Produto não encontrado.</p>
+        </div>
+      )}
 
-      {/* TODO: renderize o detalhe do produto aqui usando <ProductDetail /> */}
+      {!loading && error && (
+        <div className={styles.error} role="alert">
+          <p>{error}</p>
+          <button type="button" className={styles.retry} onClick={retry}>
+            Tentar novamente
+          </button>
+        </div>
+      )}
+
+      {!loading && product && !notFound && !error && <ProductDetail product={product} />}
     </div>
   );
 }

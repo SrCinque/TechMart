@@ -1,20 +1,67 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    app/products/[id]/page.module.css — Estilos da página de Detalhe do Produto
-   TODO: Implemente os estilos do detalhe aqui.
 ───────────────────────────────────────────────────────────────────────────── */
 
 .container {
-  /* TODO: layout do container principal */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .backLink {
-  /* TODO: estilo do link de voltar */
+  align-self: flex-start;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4a6f96;
+  transition: color 0.2s;
 }
 
+.backLink:hover {
+  color: #1e3a5f;
+}
+
+.backLink:focus-visible {
+  outline: 3px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+/* ── Estados ───────────────────────────────────────────────────────────── */
 .loading {
-  /* TODO: estilo do loading state */
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #5b6b7d;
 }
 
 .error {
-  /* TODO: estilo da mensagem de erro / não encontrado */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #b42318;
+  background: #fdeaea;
+  border: 1px solid #f6c9c6;
+  border-radius: 12px;
+}
+
+.retry {
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1e3a5f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry:hover {
+  background: #2c5282;
+}
+
+.retry:focus-visible {
+  outline: 3px solid #4a90d9;
+  outline-offset: 2px;
 }
