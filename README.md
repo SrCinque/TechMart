@@ -49,10 +49,10 @@ Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
 ### Endpoints disponíveis localmente
 
-| Método | URL                   | Descrição                      |
-|--------|-----------------------|--------------------------------|
-| GET    | `/api/products`       | Lista todos os produtos        |
-| GET    | `/api/products/:id`   | Retorna um produto pelo ID     |
+| Método | URL                    | Descrição                  |
+| ------ | ---------------------- | -------------------------- |
+| GET    | `/api/v1/products`     | Lista todos os produtos    |
+| GET    | `/api/v1/products/:id` | Retorna um produto pelo ID |
 
 ---
 
@@ -65,6 +65,7 @@ npm run start
 ```
 
 Para fazer o deploy:
+
 1. Suba o código no GitHub
 2. Importe o repositório em [vercel.com](https://vercel.com)
 3. Clique em **Deploy** — a Vercel detecta Next.js automaticamente
@@ -85,10 +86,11 @@ techmart-catalog/
 │   │       ├── page.tsx              # Detalhe do produto
 │   │       └── page.module.css       # Estilos do detalhe
 │   └── api/
-│       └── products/
-│           ├── route.js              # GET /api/products
-│           └── [id]/
-│               └── route.js          # GET /api/products/:id
+│       └── v1/
+│           └── products/
+│               ├── route.js          # GET /api/v1/products
+│               └── [id]/
+│                   └── route.js      # GET /api/v1/products/:id
 ├── components/
 │   ├── ProductCard.tsx               # Card para a listagem
 │   ├── ProductCard.module.css        # Estilos do card

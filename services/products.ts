@@ -35,11 +35,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export async function getProducts(signal?: AbortSignal): Promise<ProductSummary[]> {
-  const data = await request<{ products: ProductSummary[] }>('/api/products', { signal });
+  const data = await request<{ products: ProductSummary[] }>('/api/v1/products', { signal });
   return data.products;
 }
 
 export async function getProductById(id: number, signal?: AbortSignal): Promise<Product> {
-  const data = await request<{ product: Product }>(`/api/products/${id}`, { signal });
+  const data = await request<{ product: Product }>(`/api/v1/products/${id}`, { signal });
   return data.product;
 }

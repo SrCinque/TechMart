@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// app/api/products/[id]/route.js — Endpoint: GET /api/products/:id
+// app/api/v1/products/[id]/route.js — Endpoint: GET /api/v1/products/:id
 //
 // TAREFA:
 //   1. Ler o parâmetro `id` de params
