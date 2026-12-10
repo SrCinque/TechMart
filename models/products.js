@@ -1,32 +1,34 @@
 import data from '@/data/products.json';
-import { NotFoundError } from '../infra/errors';
+import { NotFoundError, ValidationError } from '../infra/errors';
 const products = data.products;
 
 async function findAllProducts() {
-    return data
+  return data;
 }
 
- function findProductById(productId) {
-    
-    const product = products.find((p)=> p.id === productId)
+function findProductById(productId) {
+  if (!Number.isInteger(productId) || productId <= 0) {
+    throw new ValidationError({
+      message: 'ID do produto inválido.',
+      action: 'Informe um ID numérico inteiro e maior que zero.',
+    });
+  }
 
-    if(!Number.isInteger(productId) || productId <= 0){
+  const product = products.find((p) => p.id === productId);
 
-    }
+  if (!product) {
+    throw new NotFoundError({
+      cause: 'ID do produto não existe.',
+      message: 'Produto não encontrado.',
+    });
+  }
 
-    if(!product){
-        throw new NotFoundError({
-            cause: "ID do produto não existe.",
-            error: "Produto não encontrado."
-        })
-    } 
-
-    return product
+  return product;
 }
 
 const productsObj = {
-    findAllProducts,
-    findProductById
-}
+  findAllProducts,
+  findProductById,
+};
 
 export default productsObj;
