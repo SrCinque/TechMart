@@ -49,10 +49,11 @@ Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
 ### Endpoints disponíveis localmente
 
-| Método | URL                    | Descrição                  |
-| ------ | ---------------------- | -------------------------- |
-| GET    | `/api/v1/products`     | Lista todos os produtos    |
-| GET    | `/api/v1/products/:id` | Retorna um produto pelo ID |
+| Método | URL                             | Descrição                                                        |
+| ------ | ------------------------------- | ---------------------------------------------------------------- |
+| GET    | `/api/v1/products`              | Lista todos os produtos                                          |
+| GET    | `/api/v1/products?search=termo` | Busca por nome ou categoria (sem diferenciar maiúsculas/acentos) |
+| GET    | `/api/v1/products/:id`          | Retorna um produto pelo ID                                       |
 
 ---
 
