@@ -9,7 +9,9 @@ export const GET = withErrorHandler(async (request) => {
   const search = new URL(request.url).searchParams.get('search');
 
   const result =
-    search === null ? await productsObj.findAllProducts() : productsObj.searchProducts(search);
+    search === null
+      ? await productsObj.findAllProducts()
+      : await productsObj.searchProducts(search);
 
   return Response.json(result);
 });

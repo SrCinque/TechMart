@@ -79,7 +79,7 @@ Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
 - Procura o termo em qualquer parte do **nome** ou da **categoria**, sem diferenciar maiúsculas nem acentos.
 - Termo vazio (ou só espaços) devolve todos os produtos.
-- Nenhum resultado devolve `200` com lista vazia.
+- Nenhum resultado devolve `404` (`NotFoundError`); o front-end mostra "Nenhum produto encontrado".
 - Termo com mais de 100 caracteres devolve `400`.
 
 ```bash
@@ -100,11 +100,11 @@ Falhas tratadas devolvem o status correspondente e um corpo neste formato:
 }
 ```
 
-| Status | Quando                                                   |
-| ------ | -------------------------------------------------------- |
-| 400    | ID inválido ou termo de busca com mais de 100 caracteres |
-| 404    | Produto não encontrado                                   |
-| 500    | Erro inesperado no servidor                              |
+| Status | Quando                                                          |
+| ------ | --------------------------------------------------------------- |
+| 400    | ID inválido ou termo de busca com mais de 100 caracteres        |
+| 404    | Produto não encontrado (por ID ou pela busca) ou catálogo vazio |
+| 500    | Erro inesperado no servidor                                     |
 
 ---
 
@@ -134,11 +134,11 @@ TEST_BASE_URL=http://localhost:3001 npx jest --runInBand
 
 ### O que é testado
 
-| Arquivo                                              | Cobre                                                                                     |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `tests/integration/api/v1/products/get.test.js`      | Listagem completa e busca com `?search=` (caminho feliz e triste)                         |
-| `tests/integration/api/v1/products/search.test.js`   | Busca por nome, por categoria sem acentos, termo vazio, sem resultado e termo longo (400) |
-| `tests/integration/api/v1/products/[id]/get.test.js` | Produto encontrado (200), inexistente (404) e ID inválido (400)                           |
+| Arquivo                                              | Cobre                                                                                           |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `tests/integration/api/v1/products/get.test.js`      | Listagem completa e busca com `?search=` (caminho feliz e triste com 404)                       |
+| `tests/integration/api/v1/products/search.test.js`   | Busca por nome, por categoria sem acentos, termo vazio, sem resultado (404) e termo longo (400) |
+| `tests/integration/api/v1/products/[id]/get.test.js` | Produto encontrado (200), inexistente (404) e ID inválido (400)                                 |
 
 Os testes também rodam no GitHub Actions a cada push na `main` (`.github/workflows/ci.yml`).
 

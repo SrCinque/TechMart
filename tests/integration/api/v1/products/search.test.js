@@ -34,10 +34,10 @@ describe('GET to /api/v1/products?search=', () => {
     expect(body.products).toHaveLength(10);
   });
 
-  test('Termo sem resultado devolve 200 com lista vazia', async () => {
+  test('Termo sem resultado devolve 404', async () => {
     const { response, body } = await search('xyz-inexistente');
-    expect(response.status).toBe(200);
-    expect(body.products).toEqual([]);
+    expect(response.status).toBe(404);
+    expect(body.name).toBe('NotFoundError');
   });
 
   test('Termo com mais de 100 caracteres devolve 400', async () => {

@@ -5,6 +5,13 @@ const products = data.products;
 const SEARCH_MAX_LENGTH = 100;
 
 async function findAllProducts() {
+  if (products.length === 0) {
+    throw new NotFoundError({
+      cause: 'Catálogo vazio.',
+      message: 'Nenhum produto cadastrado.',
+    });
+  }
+
   return data;
 }
 
@@ -15,7 +22,7 @@ function normalize(text) {
 
 /**
  * Busca produtos cujo nome ou categoria contenha o termo informado.
- * Termo vazio devolve todos os produtos; nenhum resultado devolve lista vazia.
+ * Termo vazio devolve todos os produtos; nenhum resultado lança NotFoundError (404).
  */
 function searchProducts(term) {
   if (typeof term !== 'string') {
@@ -33,11 +40,18 @@ function searchProducts(term) {
   }
 
   const query = normalize(term);
-  if (!query) return { products };
+  if (!query) return findAllProducts();
 
   const result = products.filter(
     (p) => normalize(p.name).includes(query) || normalize(p.category).includes(query),
   );
+
+  if (result.length === 0) {
+    throw new NotFoundError({
+      cause: 'Nenhum produto corresponde ao termo de busca.',
+      message: 'Nenhum produto encontrado.',
+    });
+  }
 
   return { products: result };
 }

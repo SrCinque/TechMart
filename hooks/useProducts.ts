@@ -39,6 +39,11 @@ export function useProducts(search = ''): UseProductsResult {
         .then(setProducts)
         .catch((err: unknown) => {
           if (controller.signal.aborted) return;
+          // 404 = nenhum produto encontrado: mostra a lista vazia, não um erro.
+          if (err instanceof ApiError && err.status === 404) {
+            setProducts([]);
+            return;
+          }
           setError(err instanceof ApiError ? err.message : 'Erro inesperado.');
         })
         .finally(() => {

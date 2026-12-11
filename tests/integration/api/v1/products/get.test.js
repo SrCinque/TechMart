@@ -41,12 +41,17 @@ describe('GET to /api/v1/products', () => {
     expect(ids).toEqual([2, 8]);
   });
 
-  test('Com ?search=, caminho triste: termo que só existe na descrição não traz produtos', async () => {
+  test('Com ?search=, caminho triste: termo que só existe na descrição devolve 404', async () => {
     // "Intel" aparece só na descrição dos notebooks: a busca olha apenas nome e categoria.
     const response = await fetch(`${BASE_URL}/api/v1/products?search=Intel`);
-    expect(response.status).toBe(200);
+    expect(response.status).toBe(404);
 
     const body = await response.json();
-    expect(body.products).toEqual([]);
+    expect(body).toEqual({
+      error: 'Nenhum produto encontrado.',
+      name: 'NotFoundError',
+      action: 'Ajuste os parâmetros de pesquisa e tente novamente.',
+      statusCode: 404,
+    });
   });
 });
