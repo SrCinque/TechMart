@@ -214,4 +214,3 @@ TechMart/
 - **Busca em tempo real:** o hook espera 300 ms sem digitação antes de chamar a API (debounce), evitando uma requisição por tecla.
 - **Busca no servidor:** o filtro fica na API (`?search=`), e não no navegador, para continuar funcionando se os dados passarem a vir de um banco.
 - **Erros padronizados:** `NotFoundError` e `ValidationError` carregam o status HTTP, e o `withErrorHandler` transforma qualquer erro em uma resposta JSON consistente.
-- **Algo que faria diferente** com mais tempo: _preencha aqui_
