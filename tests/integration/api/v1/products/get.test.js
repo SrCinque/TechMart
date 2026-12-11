@@ -30,4 +30,23 @@ describe('GET to /api/v1/products', () => {
       );
     }
   });
+
+  test('Com ?search=, caminho feliz: termo no meio do nome traz produtos de categorias diferentes', async () => {
+    const response = await fetch(`${BASE_URL}/api/v1/products?search=gamer`);
+    expect(response.status).toBe(200);
+
+    // "Notebook Gamer ProX 17" (Notebooks) e "Mouse Gamer Precision X" (Periféricos).
+    const body = await response.json();
+    const ids = body.products.map((p) => p.id).sort();
+    expect(ids).toEqual([2, 8]);
+  });
+
+  test('Com ?search=, caminho triste: termo que só existe na descrição não traz produtos', async () => {
+    // "Intel" aparece só na descrição dos notebooks: a busca olha apenas nome e categoria.
+    const response = await fetch(`${BASE_URL}/api/v1/products?search=Intel`);
+    expect(response.status).toBe(200);
+
+    const body = await response.json();
+    expect(body.products).toEqual([]);
+  });
 });
