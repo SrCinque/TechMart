@@ -7,12 +7,15 @@
 // O fetch fica em services/, o estado em hooks/, o card em components/.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { useState } from 'react';
+
 import ProductCard from '@/components/ProductCard/ProductCard';
 import { useProducts } from '@/hooks/useProducts';
 import styles from './page.module.css';
 
 export default function HomePage() {
-  const { products, loading, error, retry } = useProducts();
+  const [search, setSearch] = useState('');
+  const { products, loading, error, retry } = useProducts(search);
 
   return (
     <div className={styles.container}>
@@ -24,6 +27,15 @@ export default function HomePage() {
           </p>
         )}
       </header>
+
+      <input
+        type="search"
+        className={styles.search}
+        placeholder="Buscar por nome ou categoria…"
+        aria-label="Buscar produtos por nome ou categoria"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
 
       {loading && (
         <p className={styles.loading} role="status">
@@ -41,7 +53,11 @@ export default function HomePage() {
       )}
 
       {!loading && !error && products.length === 0 && (
-        <p className={styles.empty}>Nenhum produto cadastrado no momento.</p>
+        <p className={styles.empty}>
+          {search.trim()
+            ? `Nenhum produto encontrado para "${search.trim()}".`
+            : 'Nenhum produto cadastrado no momento.'}
+        </p>
       )}
 
       {!loading && !error && products.length > 0 && (

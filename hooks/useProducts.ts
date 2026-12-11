@@ -1,6 +1,7 @@
 'use client';
 
 // Estado da listagem: loading, error e data, com função de retry.
+// Recebe o termo de busca e espera o usuário parar de digitar antes de buscar.
 // A página só lê este estado e decide o que renderizar.
 
 import { useCallback, useEffect, useState } from 'react';
@@ -15,7 +16,9 @@ interface UseProductsResult {
   retry: () => void;
 }
 
-export function useProducts(): UseProductsResult {
+const SEARCH_DELAY_MS = 300;
+
+export function useProducts(search = ''): UseProductsResult {
   const [products, setProducts] = useState<ProductSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -29,18 +32,25 @@ export function useProducts(): UseProductsResult {
     setLoading(true);
     setError(null);
 
-    getProducts(controller.signal)
-      .then(setProducts)
-      .catch((err: unknown) => {
-        if (controller.signal.aborted) return;
-        setError(err instanceof ApiError ? err.message : 'Erro inesperado.');
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
+    // Debounce: cada tecla cancela o timer anterior, então só busca
+    // quando o usuário fica SEARCH_DELAY_MS sem digitar.
+    const timer = setTimeout(() => {
+      getProducts(search, controller.signal)
+        .then(setProducts)
+        .catch((err: unknown) => {
+          if (controller.signal.aborted) return;
+          setError(err instanceof ApiError ? err.message : 'Erro inesperado.');
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) setLoading(false);
+        });
+    }, SEARCH_DELAY_MS);
 
-    return () => controller.abort();
-  }, [attempt]);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [search, attempt]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
 

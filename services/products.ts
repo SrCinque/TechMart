@@ -34,8 +34,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export async function getProducts(signal?: AbortSignal): Promise<ProductSummary[]> {
-  const data = await request<{ products: ProductSummary[] }>('/api/v1/products', { signal });
+/** Lista os produtos; com `search`, só os que têm o termo no nome ou na categoria. */
+export async function getProducts(search = '', signal?: AbortSignal): Promise<ProductSummary[]> {
+  const term = search.trim();
+  const path = term ? `/api/v1/products?search=${encodeURIComponent(term)}` : '/api/v1/products';
+  const data = await request<{ products: ProductSummary[] }>(path, { signal });
   return data.products;
 }
 
